@@ -1,12 +1,6 @@
-import { FileArchive, Monitor, Moon, Sun } from 'lucide-react';
+import { FileArchive } from 'lucide-react';
 import { FileProcessor } from '@features/process-file';
-import { useTheme, type ThemeMode } from '@shared/theme';
-
-const themeOptions: { id: ThemeMode; label: string; text: string; Icon: typeof Sun }[] = [
-  { id: 'system', label: 'Seguir sistema', text: 'Sistema', Icon: Monitor },
-  { id: 'light', label: 'Tema claro', text: 'Claro', Icon: Sun },
-  { id: 'dark', label: 'Tema oscuro', text: 'Oscuro', Icon: Moon },
-];
+import { ThemeMenu, useTheme } from '@shared/theme';
 
 export function HomePage() {
   const [theme, setTheme] = useTheme();
@@ -15,35 +9,20 @@ export function HomePage() {
   return (
     <main className="page-shell">
       <header className="topbar">
-        <a className="brand" href={baseHref} aria-label="Manejador de archivos, inicio">
+        <a className="brand" href={baseHref} aria-label="ArchivoKit, inicio">
           <span className="brand-mark">
-            <FileArchive size={19} aria-hidden="true" />
+            <FileArchive size={18} aria-hidden="true" />
           </span>
           <span>
-            Manejador<span className="brand-light">.</span>
+            Archivo<span className="brand-light">Kit</span>
           </span>
         </a>
-        <div className="theme-picker" role="group" aria-label="Apariencia">
-          {themeOptions.map(({ id, label, text, Icon }) => (
-            <button
-              className="theme-button"
-              type="button"
-              key={id}
-              aria-label={label}
-              aria-pressed={theme === id}
-              title={label}
-              onClick={() => setTheme(id)}
-            >
-              <Icon size={16} aria-hidden="true" />
-              <span className="theme-button-label">{text}</span>
-            </button>
-          ))}
-        </div>
+        <ThemeMenu value={theme} onChange={setTheme} />
       </header>
 
       <section className="workspace" aria-labelledby="page-title">
         <div className="workspace-intro">
-          <span className="eyebrow">MANEJADOR DE ARCHIVOS</span>
+          <span className="eyebrow">ARCHIVOKIT</span>
           <h1 id="page-title">Tus archivos, a tu manera</h1>
           <p>Elige una herramienta, carga tu archivo y descarga el resultado.</p>
         </div>

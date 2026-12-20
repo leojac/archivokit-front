@@ -4,7 +4,7 @@ services:
       context: .
       args:
         VITE_BASE_HREF: ${VITE_BASE_HREF:-/}
-    image: manejador-archivos-front:local
+    image: archivokit-front:local
     ports:
       - '${APP_PORT:-8084}:80'
     # Se leen al arrancar (scripts/docker-runtime-config.sh), no al construir.

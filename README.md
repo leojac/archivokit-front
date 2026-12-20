@@ -1,4 +1,4 @@
-# Manejador de archivos · Front
+# ArchivoKit · Front
 
 Interfaz React + TypeScript para probar las operaciones del backend FastAPI.
 

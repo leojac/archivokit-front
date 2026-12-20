@@ -1,0 +1,104 @@
+/*
+ * Paleta compartida de todos los proyectos (claro, oscuro y sistema). Se copia tal cual a
+ * `src/styles/tema.css` y se importa antes que el resto de estilos. Los componentes consumen estos
+ * tokens; no se definen colores de tema en otro lado. Los tokens propios del proyecto (categorías,
+ * espaciados, tipografía) van en su global.css.
+ *
+ * Atributo en <html>: sin `data-theme` manda el sistema operativo; `data-theme="light|dark"` es la
+ * elección explícita de la persona.
+ */
+:root {
+  color-scheme: light;
+
+  --color-fondo: #f6f7fb;
+  --color-superficie: #fff;
+  --color-superficie-suave: #f9f8ff;
+  --color-texto: #25283a;
+  --color-texto-secundario: #5f6475;
+  --color-texto-tenue: #636879;
+  --color-borde: #e8e9f0;
+  --color-campo: #fff;
+  --color-borde-campo: #858999;
+  --color-acento: #5149c8;
+  --color-acento-suave: #f0efff;
+  --color-accion: #5149c8;
+  --color-accion-hover: #4039a9;
+  --color-accion-suave: #f0efff;
+  --color-sobre-accion: #fff;
+  --color-foco: #5149c8;
+  --color-borde-zona: #7772c8;
+  --color-exito-fondo: #edfaf5;
+  --color-exito: #1f7657;
+  --color-error-fondo: #fff1f1;
+  --color-error: #aa2632;
+  --color-advertencia-fondo: #fff7df;
+  --color-advertencia: #805600;
+  --sombra: 0 18px 52px rgb(35 38 67 / 8%);
+  --sombra-sutil: 0 1px 2px rgb(35 38 67 / 6%);
+  --sombra-menu: 0 8px 24px rgb(35 38 67 / 14%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-fondo: #14151c;
+  --color-superficie: #1e202a;
+  --color-superficie-suave: #252433;
+  --color-texto: #f2f2f8;
+  --color-texto-secundario: #b0b3c2;
+  --color-texto-tenue: #8d91a2;
+  --color-borde: #343642;
+  --color-campo: #191b24;
+  --color-borde-campo: #777d90;
+  --color-acento: #aaa3ff;
+  --color-acento-suave: #302e4b;
+  --color-accion: #5149c8;
+  --color-accion-hover: #4039a9;
+  --color-accion-suave: #302e4b;
+  --color-sobre-accion: #fff;
+  --color-foco: #aaa3ff;
+  --color-borde-zona: #9288e0;
+  --color-exito-fondo: #16372e;
+  --color-exito: #84d9b5;
+  --color-error-fondo: #3a2026;
+  --color-error: #ff9ca6;
+  --color-advertencia-fondo: #493716;
+  --color-advertencia: #ffdb8a;
+  --sombra: 0 18px 52px rgb(0 0 0 / 22%);
+  --sombra-sutil: 0 1px 2px rgb(0 0 0 / 30%);
+  --sombra-menu: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+/* Modo sistema: sin elección explícita se siguen los valores oscuros si el SO los pide. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'], [data-theme='dark']) {
+    color-scheme: dark;
+
+    --color-fondo: #14151c;
+    --color-superficie: #1e202a;
+    --color-superficie-suave: #252433;
+    --color-texto: #f2f2f8;
+    --color-texto-secundario: #b0b3c2;
+    --color-texto-tenue: #8d91a2;
+    --color-borde: #343642;
+    --color-campo: #191b24;
+    --color-borde-campo: #777d90;
+    --color-acento: #aaa3ff;
+    --color-acento-suave: #302e4b;
+    --color-accion: #5149c8;
+    --color-accion-hover: #4039a9;
+    --color-accion-suave: #302e4b;
+    --color-sobre-accion: #fff;
+    --color-foco: #aaa3ff;
+    --color-borde-zona: #9288e0;
+    --color-exito-fondo: #16372e;
+    --color-exito: #84d9b5;
+    --color-error-fondo: #3a2026;
+    --color-error: #ff9ca6;
+    --color-advertencia-fondo: #493716;
+    --color-advertencia: #ffdb8a;
+    --sombra: 0 18px 52px rgb(0 0 0 / 22%);
+    --sombra-sutil: 0 1px 2px rgb(0 0 0 / 30%);
+    --sombra-menu: 0 8px 24px rgb(0 0 0 / 40%);
+  }
+}
